@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- EXEMPLO PARA A AULA, feito com o modelo da pasta modelo-links. Não publicar como site oficial. -->
+  <meta name="robots" content="noindex">
+  <title>Brendha Wachholz | Psicóloga em Florianópolis e online</title>
+  <meta name="description" content="Psicoterapia para adultos com TCC, ACT e DBT e avaliação neuropsicológica. Presencial em Coqueiros, Florianópolis, e online.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,600;1,500&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    /* ===== TROQUE AS CORES AQUI (paletas prontas em coolors.co) ===== */
+    :root {
+      --fundo: #FDEBDD;        /* pêssego claro */
+      --cartao: #FFF8F2;
+      --borda: #F3C9A8;
+      --destaque: #E8823A;     /* laranja */
+      --texto: #1F2B4D;        /* azul-marinho */
+      --texto-suave: #4A4F63;
+    }
+
+    /* Daqui para baixo não precisa mexer */
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: "DM Sans", system-ui, sans-serif; background: var(--fundo); color: var(--texto-suave); line-height: 1.6; font-size: .97rem; }
+    main { width: min(480px, 100% - 2rem); margin: 1.2rem auto 2rem; }
+    h1, h2, .frase { font-family: "Lora", Georgia, serif; color: var(--texto); }
+    h2 { font-size: 1.3rem; margin: 2.6rem 0 .3rem; }
+    h2 + p { margin-bottom: 1rem; }
+    strong { color: var(--texto); }
+    a { color: var(--destaque); }
+    svg { width: 1.1em; height: 1.1em; flex: none; }
+
+    /* Capa e perfil */
+    .capa { height: 150px; border-radius: 18px; background:
+        radial-gradient(circle at 12% 28%, #F29A4E 0 16%, transparent 17%),
+        radial-gradient(circle at 88% 75%, #1F2B4D 0 20%, transparent 21%),
+        radial-gradient(circle at 62% 18%, #F3B68B 0 13%, transparent 14%),
+        linear-gradient(135deg, #F9D7BC, #F6C6A0); background-size: cover; background-position: center; }
+    .perfil { text-align: center; margin-top: -58px; }
+    .perfil img { width: 116px; height: 116px; border-radius: 50%; object-fit: cover; border: 4px solid #fff; margin: 0 auto .6rem; }
+    .perfil h1 { font-size: 1.75rem; }
+    .crp { font-size: .82rem; font-weight: 700; color: var(--destaque); }
+    .frase { font-style: italic; font-size: 1.15rem; margin: .8rem auto .5rem; max-width: 22rem; }
+    .temas-curtos { font-size: .85rem; }
+    .local { display: inline-flex; align-items: center; gap: .35rem; font-size: .8rem; font-weight: 700; color: var(--destaque); border: 1px solid var(--borda); background: var(--cartao); padding: .3rem .8rem; border-radius: 999px; margin-top: .8rem; }
+
+    /* Botões */
+    .botoes { display: grid; gap: .7rem; margin-top: 1.6rem; }
+    .botao { display: flex; align-items: center; justify-content: center; gap: .5rem; text-decoration: none; font-weight: 700; padding: .95rem 1rem; border-radius: 14px; border: 1px solid var(--borda); background: var(--cartao); color: var(--texto); transition: transform .2s, filter .2s; }
+    .botao:hover { transform: translateY(-2px); filter: brightness(1.08); }
+    .botao.principal { background: var(--destaque); border-color: var(--destaque); color: #fff; }
+    .aviso-curto { text-align: center; font-size: .8rem; margin-top: .7rem; }
+
+    /* Quadros */
+    .quadro { background: var(--cartao); border: 1px solid var(--borda); border-radius: 16px; padding: 1.1rem 1.2rem; margin-top: .8rem; }
+    .quadro h3 { font-size: 1rem; color: var(--texto); margin-bottom: .25rem; }
+
+    /* Passos */
+    .passos { list-style: none; counter-reset: passo; }
+    .passos li { position: relative; padding: 0 0 1.3rem 2.7rem; counter-increment: passo; }
+    .passos li::before { content: counter(passo); position: absolute; left: 0; top: 0; width: 1.9rem; height: 1.9rem; border-radius: 50%; border: 1.5px solid var(--destaque); color: var(--destaque); font-weight: 700; display: grid; place-items: center; font-size: .9rem; }
+    .passos li:not(:last-child)::after { content: ""; position: absolute; left: .93rem; top: 2.1rem; bottom: .2rem; width: 1.5px; background: var(--borda); }
+    .passos strong { display: block; }
+
+    /* Formação */
+    .lista { padding: .3rem 1.2rem; }
+    .lista div { padding: .9rem 0; }
+    .lista div + div { border-top: 1px solid var(--borda); }
+    .selo { font-size: .65rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--destaque); border: 1px solid var(--borda); padding: .1rem .45rem; border-radius: 999px; margin-left: .3rem; vertical-align: middle; }
+
+    /* Dúvidas */
+    details { background: var(--cartao); border: 1px solid var(--borda); border-radius: 12px; margin-top: .6rem; }
+    summary { cursor: pointer; font-weight: 700; color: var(--texto); padding: .9rem 1.1rem; list-style: none; display: flex; justify-content: space-between; gap: 1rem; }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: "+"; color: var(--destaque); font-size: 1.2rem; line-height: 1; }
+    details[open] summary::after { content: "–"; }
+    details p { padding: 0 1.1rem 1rem; }
+
+    /* Urgência, convite e rodapé */
+    .urgencia { border-color: #E8823A; }
+    .urgencia h3 { color: var(--destaque); }
+    .urgencia p + p { margin-top: .5rem; }
+    .convite { text-align: center; padding: 1.8rem 1.2rem; margin-top: 2.6rem; }
+    .convite .frase { margin-top: 0; margin-bottom: 1.2rem; }
+    .convite .botao { display: inline-flex; padding-inline: 2.2rem; }
+    footer { text-align: center; font-size: .8rem; border-top: 1px solid var(--borda); margin-top: 2.2rem; padding-top: 1.4rem; }
+    footer strong { font-family: "Lora", Georgia, serif; font-size: 1rem; display: block; }
+  </style>
+</head>
+<body>
+<main>
+  <div class="capa"></div>
+  <div class="perfil">
+    <img src="foto.jpg" alt="Brendha Wachholz sorrindo, de camisa branca estampada" width="360" height="360">
+    <h1>Brendha Wachholz</h1>
+    <p class="crp">Psicóloga · Neuropsicologia · CRP 12/25528</p>
+    <p class="frase">A psicologia não precisa ser engessada para ser séria</p>
+    <p class="temas-curtos">TCC · ACT · DBT · Avaliação neuropsicológica</p>
+    <span class="local"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12Z"/><circle cx="12" cy="10" r="2.5"/></svg> Coqueiros, Florianópolis e online</span>
+  </div>
+
+  <div class="botoes">
+    <a class="botao principal" href="https://wa.me/5548988673221?text=Oi%2C%20Brendha!%20Vim%20pela%20sua%20p%C3%A1gina%20e%20queria%20saber%20mais%20sobre%20o%20atendimento." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.8 14.2c-.2.7-1.4 1.3-2 1.4-.5.1-1.2.1-1.9-.1-.4-.1-1-.3-1.7-.6-3-1.3-4.9-4.3-5.1-4.5-.1-.2-1.2-1.6-1.2-3.1s.8-2.2 1-2.5c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.2.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.4.1.1.1.8-.1 1.4Z"/></svg> Agendar pelo WhatsApp</a>
+    <a class="botao" href="https://www.instagram.com/psibrendhatw/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg> Ver o Instagram</a>
+    <a class="botao" href="https://brendhawachholz.com.br" target="_blank" rel="noopener">Ver o site completo</a>
+  </div>
+  <p class="aviso-curto">Atendimento em português ou em inglês.</p>
+
+  <h2>Como posso ajudar</h2>
+  <p>Um espaço seguro para ser ouvido e compreendido: sem rótulos, sem pressões e com respeito à sua história.</p>
+  <div class="quadro">
+    <h3>Psicoterapia para adultos</h3>
+    <p>Sessões individuais, online ou presenciais, com base na TCC e nas terapias contextuais. Seja para acolher emoções difíceis, seja para entender melhor o seu jeito de funcionar.</p>
+  </div>
+  <div class="quadro">
+    <h3>Avaliação neuropsicológica</h3>
+    <p>Para crianças, adolescentes e adultos. Investiga como a atenção, a memória e outras funções do cérebro aparecem no dia a dia, por exemplo na suspeita de TDAH ou autismo.</p>
+  </div>
+  <div class="quadro">
+    <h3>Palestras e treinamentos</h3>
+    <p>Para empresas, associações e eventos corporativos, principalmente sobre saúde mental e trabalho.</p>
+  </div>
+  <div class="quadro">
+    <h3>Terapia assistida por animais</h3>
+    <p>O cão ajuda no vínculo terapêutico, reduz a ansiedade e apoia o trabalho com medos e fobias.</p>
+  </div>
+
+  <h2>Como funciona</h2>
+  <p>Para agendar é simples.</p>
+  <ol class="passos">
+    <li><strong>Me chama no WhatsApp</strong>Ou no direct do Instagram, e tira suas dúvidas.</li>
+    <li><strong>A gente combina o formato</strong>Online ou presencial, no melhor horário para você.</li>
+    <li><strong>Pronto!</strong>Agora é só chegar ou entrar na chamada.</li>
+  </ol>
+
+  <h2>Formação e experiência</h2>
+  <p>A gente estuda um bocado para cuidar de vocês, viu?</p>
+  <div class="quadro lista">
+    <div><h3>Graduação em Psicologia</h3><p>UNISUL, 2023.</p></div>
+    <div><h3>Pós-graduação em Neuropsicologia <span class="selo">IPOG</span></h3><p>Avaliação neuropsicológica para todas as idades.</p></div>
+    <div><h3>Pós-graduação em Psicologia do Esporte e do Exercício</h3></div>
+    <div><h3>Curso de Práticas Baseadas em Evidências <span class="selo">InPBE</span></h3><p>Estratégias validadas, sem espaço para achismos.</p></div>
+  </div>
+
+  <h2>Atendimento presencial</h2>
+  <p>Seg. a qui. das 8h às 20h e sex. das 8h às 12h.</p>
+  <a class="quadro" style="display:block;text-decoration:none;color:inherit" href="https://maps.google.com/?q=Av.+Almirante+Tamandar%C3%A9,+94,+Coqueiros,+Florian%C3%B3polis" target="_blank" rel="noopener">
+    <h3>Edifício Coral Center, sala 904</h3>
+    <p>Av. Almirante Tamandaré, 94, Coqueiros, Florianópolis/SC<br><span style="color:var(--destaque)">Abrir no mapa →</span></p>
+  </a>
+
+  <h2>Perguntas frequentes</h2>
+  <p>Se a sua dúvida não estiver aqui, é só me chamar.</p>
+  <details><summary>Terapia online funciona?</summary><p>Funciona! A sessão online segue os mesmos cuidados de ética e sigilo da presencial. Você só precisa de uma boa conexão e de um lugar reservado.</p></details>
+  <details><summary>Você atende por convênio?</summary><p>Não. O atendimento é particular.</p></details>
+  <details><summary>Você atende em inglês?</summary><p>Sim! Também atendo em inglês, online ou presencial.</p></details>
+  <details><summary>Preciso ter um diagnóstico para começar?</summary><p>Não. Você pode chegar só com a vontade de se entender melhor.</p></details>
+
+  <div class="quadro urgencia" style="margin-top:2.2rem">
+    <h3>Se você precisar de ajuda agora</h3>
+    <p>Esta página e o WhatsApp <strong>não são canais de urgência</strong> e podem não ser vistos na hora.</p>
+    <p>Em risco imediato, ligue para o <strong>SAMU 192</strong>, procure a emergência ou UPA mais próxima, ou ligue para o <strong>CVV 188</strong>, gratuito e 24 horas.</p>
+  </div>
+
+  <div class="quadro convite">
+    <p class="frase">Bora cuidar dessa saúde mental? Me chama que a gente conversa.</p>
+    <a class="botao principal" href="https://wa.me/5548988673221?text=Oi%2C%20Brendha!%20Vim%20pela%20sua%20p%C3%A1gina%20e%20queria%20saber%20mais%20sobre%20o%20atendimento." target="_blank" rel="noopener">Agendar pelo WhatsApp</a>
+  </div>
+
+  <footer>
+    <strong>Brendha Tavares Wachholz</strong>
+    Psicóloga · CRP 12/25528 · Florianópolis e online<br>
+    <a href="https://www.instagram.com/psibrendhatw/" target="_blank" rel="noopener">@psibrendhatw</a>
+  </footer>
+</main>
+</body>
+</html>
